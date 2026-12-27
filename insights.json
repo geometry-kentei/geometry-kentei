@@ -1,0 +1,18 @@
+{
+ "goals": {
+  "note": "毎回、この目安と実績の差を報告に書く。遅れているときは、変更の幅を広げて試す。",
+  "by_2027-01-31": {
+   "tiktok_followers": 1000,
+   "one_video_views": 10000
+  },
+  "by_2027-02-20": {
+   "tiktok_followers": 10000,
+   "tiktok_views_30d": 100000,
+   "action": "達成したらTikTokの報酬プログラムに申請できると、ユーザーに知らせる(申請は本人が行う)"
+  },
+  "by_2027-03-31": {
+   "tiktok_qualified_views_after_joining": "600000〜1800000"
+  }
+ },
+ "log": []
+}
