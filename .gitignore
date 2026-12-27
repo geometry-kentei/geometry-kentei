@@ -1,0 +1,4 @@
+generator/out/
+__pycache__/
+*.wav
+*.v.mp4
