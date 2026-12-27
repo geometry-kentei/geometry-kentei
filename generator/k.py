@@ -6,7 +6,7 @@ from r import text,put,rr,back,mk,rgb,h,c
 W,H,FPS=1080,1920,30
 EP=int(sys.argv[1]); MODE=sys.argv[2] if len(sys.argv)>2 else 'all'
 rd=random.Random(EP*104729+7)
-KINDS=['track','rot','gear','count','laser','mem','mix']; KIND=KINDS[(EP-1)%7]
+KINDS=['track','rot','gear','count','laser','mem','mix']; KIND=os.environ.get('KIND') or KINDS[(EP-1)%7]
 BPM=rd.choice([124,126,128,130]); BT=60/BPM; TOTAL=144*BT; N=round(TOTAL*FPS)
 TH=[('14182b','f4efe6','ff5c39','3fb8ff'),('0f2e28','f1f3e4','d8f34e','ff8a5c'),('2a1230','fbeee0','ffb000','ff5f8f'),('f1ece0','1b1a22','e5322d','1d5cff'),('1a35d6','ffffff','ffe14a','ff7a59'),('1d1f21','f2f2ee','3fe0c5','ffc247'),('e9c53a','1c1a14','c2261c','1742b8')]
 BGc,FG,AC,A2=[h(q) for q in TH[(EP*3+(EP-1)//7)%7]]; BGST=(EP+(EP-1)//7)%4
