@@ -12,7 +12,20 @@
   },
   "by_2027-03-31": {
    "tiktok_qualified_views_after_joining": "600000〜1800000"
-  }
+  },
+  "by_2027-06-30": {
+   "tiktok_qualified_views_per_month": 1000000,
+   "youtube": "登録者1000人。長い動画(8分以上の横長まとめ)を試し、年間の総再生8000時間へのペースを測る"
+  },
+  "by_2027-09-30": {
+   "tiktok_qualified_views_per_month": 1500000,
+   "youtube": "総再生8000時間に達したら、収益化に申請できるとユーザーに知らせる(申請は本人)"
+  },
+  "by_2027-12-31": {
+   "tiktok_qualified_views_per_month": 2000000,
+   "youtube_long_views_per_month": 600000
+  },
+  "long_video_rule": "長い動画は、4月以降に、よく見られた種類が分かってから試作し、投稿前に必ずユーザーに見せる。短い動画をつなげただけのものは作らない。"
  },
  "log": []
 }
