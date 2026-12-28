@@ -7,7 +7,7 @@ W,H,FPS=1080,1920,30
 EP=int(sys.argv[1]); MODE=sys.argv[2] if len(sys.argv)>2 else 'all'
 rd=random.Random(EP*104729+7)
 KINDS=['track','rot','gear','count','laser','mem','mix']; KIND=os.environ.get('KIND') or KINDS[(EP-1)%7]
-HOOK=os.environ.get('HOOK') or 'title'; O=0 if HOOK=='direct' else 8  # direct: 表紙なしで1コマ目から第1問
+HOOK=os.environ.get('HOOK') or 'title'; O=0 if HOOK in('direct','neg') else 8  # direct: 表紙なしで1コマ目から第1問
 BPM=rd.choice([124,126,128,130]); BT=60/BPM; TOTAL=(136+O)*BT; N=round(TOTAL*FPS)
 TH=[('14182b','f4efe6','ff5c39','3fb8ff'),('0f2e28','f1f3e4','d8f34e','ff8a5c'),('2a1230','fbeee0','ffb000','ff5f8f'),('f1ece0','1b1a22','e5322d','1d5cff'),('1a35d6','ffffff','ffe14a','ff7a59'),('1d1f21','f2f2ee','3fe0c5','ffc247'),('e9c53a','1c1a14','c2261c','1742b8')]
 BGc,FG,AC,A2=[h(q) for q in TH[(EP*3+(EP-1)//7)%7]]; BGST=(EP+(EP-1)//7)%4
@@ -266,7 +266,10 @@ def frame(n):
         for i in range(5): x.new_path(); ng(x,380+i*80,190,26,6); col(x,AC if i<=l else PN); x.fill()
         q=p.q if not hasattr(p,'q2') or u<11.4 else p.q2
         if d0 and u<8:
-            T(x,q,min(112,940/len(q)),AC,540,300,pu); T(x,'5問目が本番',62,FG,540,1475,1-sm((u-7)/.6))
+            ng_='5問目、たぶん間違えます'; w_=sm((u-5.6)/.4) if HOOK=='neg' else 1; o_n=1-sm((u-5.2)/.4)
+            if HOOK=='neg' and o_n>0: T(x,ng_,940/len(ng_),AC,540,300,pu*o_n)
+            if w_>0: T(x,q,min(112,940/len(q)),AC,540,300,pu*w_)
+            T(x,q if HOOK=='neg' else '5問目が本番',62,FG,540,1475,1-sm((u-(5.2 if HOOK=='neg' else 7))/.4))
         else: T(x,'第%d問'%(l+1) if u<1.6 else q,76 if len(q)<11 else 66,FG,540,300,back(u/.6) if u<1.6 else back((u-1.6)/.6)*ex)
         if ASK<=u<REV: w=1-(u-ASK)/(REV-ASK); x.new_path(); rr(x,190,1475,700,26,13); col(x,PN); x.fill(); x.new_path(); rr(x,190,1475,max(26,700*w),26,13); col(x,AC); x.fill()
         if u>=REV+.1: T(x,'正解 '+p.ans if not isinstance(p,Gear) else '正解 '+p.sayans,92,AC,540,1490,back((u-REV-.1)/.6)*ex)
@@ -302,6 +305,7 @@ def audio(out):
     for i in range(5):
         for j,m in enumerate((72,76,79,84)): add(fx,(O+24*i+REV)*BT+j*.05,pl(m,.7,.5,5),.11)
     INTRO={'track':'このコマ、最後まで追えますか？','rot':'回すと同じ形、見抜けますか？','gear':'最後の歯車、どっちに回る？','count':'一瞬で、何個あるか分かりますか？','laser':'この光、どこから出るでしょう？','mem':'光った順番、覚えられますか？','mix':'全部ちがう5問、何問解けますか？'}[KIND]
+    if HOOK=='neg': INTRO='5問目、たぶん間違えます。'+PZ[0].say
     say=[(.1,INTRO)]
     for i,p in enumerate(PZ): say+=([] if O==0 and i==0 else [((O+24*i)*BT+.05,'第%d問。'%(i+1)+(p.say if i==0 or KIND in('mix','count') else ''))])+[((O+24*i+REV)*BT+.2,'正解は、%s'%p.sayans)]
     for i,p in enumerate(PZ):

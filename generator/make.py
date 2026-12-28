@@ -1,6 +1,7 @@
 """python3 generator/make.py 31 60 [種類,種類,...] [direct] : 動画 videos/NN.mp4 と posts.json を追加する
 種類を省くと番号順(track,rot,gear,count,laser,mem,mix)。指定すると順に繰り返す。新しい種類は k.py の CLS/HK/NAME/INTRO と下の K に足す。
-4つ目に direct と書くと、表紙なしで1コマ目から第1問が始まる(posts.json の hook に残る)。省くと従来どおり表紙あり。"""
+4つ目に direct と書くと、表紙なしで1コマ目から第1問が始まる(posts.json の hook に残る)。省くと従来どおり表紙あり。
+neg と書くと、direct と同じ作りで、冒頭の約3秒の見出しと声が「5問目、たぶん間違えます」になる(言葉は k.py の ng_ と INTRO)。"""
 import sys,os,json,glob,subprocess,shutil
 D=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(D)
 KS=['track','rot','gear','count','laser','mem','mix']

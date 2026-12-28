@@ -321,5 +321,16 @@
   "youtube_posted": null,
   "hook": "direct",
   "order": 5.2
+ },
+ "35": {
+  "kind": "rot",
+  "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/35.mp4",
+  "tiktok_caption": "回すと同じ形、見抜ける?【ジオメトリー検定 #35】\n5問目が本番。\n💬 何問目で迷った?「3問目」のようにコメントしてね\n#脳トレ #クイズ #空間認識 #図形",
+  "youtube_title": "回すと同じ形、見抜ける?【ジオメトリー検定 #35】 #Shorts",
+  "youtube_description": "5問目が本番。\n💬 何問目で迷った?「3問目」のようにコメントしてね\n#脳トレ #クイズ #空間認識 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_posted": null,
+  "youtube_posted": null,
+  "hook": "neg",
+  "order": 3.3
  }
 }
