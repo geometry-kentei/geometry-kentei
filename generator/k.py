@@ -7,7 +7,8 @@ W,H,FPS=1080,1920,30
 EP=int(sys.argv[1]); MODE=sys.argv[2] if len(sys.argv)>2 else 'all'
 rd=random.Random(EP*104729+7)
 KINDS=['track','rot','gear','count','laser','mem','mix']; KIND=os.environ.get('KIND') or KINDS[(EP-1)%7]
-BPM=rd.choice([124,126,128,130]); BT=60/BPM; TOTAL=144*BT; N=round(TOTAL*FPS)
+HOOK=os.environ.get('HOOK') or 'title'; O=0 if HOOK=='direct' else 8  # direct: 表紙なしで1コマ目から第1問
+BPM=rd.choice([124,126,128,130]); BT=60/BPM; TOTAL=(136+O)*BT; N=round(TOTAL*FPS)
 TH=[('14182b','f4efe6','ff5c39','3fb8ff'),('0f2e28','f1f3e4','d8f34e','ff8a5c'),('2a1230','fbeee0','ffb000','ff5f8f'),('f1ece0','1b1a22','e5322d','1d5cff'),('1a35d6','ffffff','ffe14a','ff7a59'),('1d1f21','f2f2ee','3fe0c5','ffc247'),('e9c53a','1c1a14','c2261c','1742b8')]
 BGc,FG,AC,A2=[h(q) for q in TH[(EP*3+(EP-1)//7)%7]]; BGST=(EP+(EP-1)//7)%4
 PN=tuple(a*.88+b*.12 for a,b in zip(BGc,FG)); DM=tuple(a*.6+b*.4 for a,b in zip(BGc,FG))
@@ -87,7 +88,8 @@ class Rot:
         for p in cs: x.rectangle((p[0]-cx-.5)*z,(p[1]-cy-.5)*z,z,z)
         col(x,f,al); x.fill_preserve(); col(x,BGc); x.set_line_width(5); x.stroke(); x.restore()
     def draw(s,x,u):
-        s.sh(x,s.cs,CX,560,66*back(u/1),0,AC)
+        dy=0 if O else (sum(b for _,b in s.cs)/len(s.cs)-max(b for _,b in s.cs)/2)*66  # direct は上下中央にそろえ、選択肢に重ねない
+        s.sh(x,s.cs,CX,(560 if O else 565)+dy,66*back(u/1),0,AC)
         for i,(cs,k) in enumerate(s.o):
             X=CX-215+430*(i%2); Y=850+290*(i//2); e=back((u-1-i*.3)/.8)
             if e<=.01: continue
@@ -245,26 +247,31 @@ def bg(x,t):
         for i in range(-9,10):
             for j in range(-9,10): x.new_path(); x.arc(i*150,j*150,20,0,7); x.fill()
     x.restore()
+EN=O+120; S0={'track':1.2,'mem':1.5}.get(ks[0],3)
+def u1(u): return S0+u*(8-S0)/8 if u<8 else u
 def frame(n):
     t=n/FPS; b=t/BT; sf,x=mk(W,H); bg(x,t); pu=1+.025*max(0,cos(2*pi*b))
-    if b<8 or b>143.5:
+    if O==0 and b>135.5: b=0  # 最後の0.5拍は1コマ目に戻して自然に繰り返す
+    if O and (b<8 or b>143.5):
         b2=b if b<8 else 0; o=1-sm((b2-7.6)/.4); 
         if b>143.5: o=sm((b-143.5)/.45)
         x.push_group(); x.save(); x.translate(CX,1010); x.scale(.8,.8); x.translate(-CX,-CY); demo.draw(x,5+b2*.95); x.restore(); x.pop_group_to_source(); x.paint_with_alpha(.95*o)
         put(x,text('ジオメトリー検定 #%02d  %s'%(EP,NAME),46,BGc,0,FG if FG[0]>.5 else FG,24),540,215,o)
         T(x,HK,150 if max(map(len,HK.split('/')))<6 else 124,AC,540,455,o*pu)
         if KIND not in('rot','gear'): T(x,'5問目が本番',62,FG,540,1455,o)
-    elif b<128:
-        l=int((b-8)//24); u=(b-8)%24; p=PZ[l]; ex=1-sm((u-23.5)/.5)
+    elif b<EN:
+        l=int((b-O)//24); u=(b-O)%24; d0=O==0 and l==0; p=PZ[l]; ex=1-sm((u-23.5)/.5)
         x.save(); x.translate(CX,CY); x.scale(max(.01,ex),max(.01,ex)); x.rotate((1-ex)*2); x.translate(-CX,-CY)
-        p.draw(x,u); x.restore()
+        p.draw(x,u1(u) if d0 else u); x.restore()
         for i in range(5): x.new_path(); ng(x,380+i*80,190,26,6); col(x,AC if i<=l else PN); x.fill()
         q=p.q if not hasattr(p,'q2') or u<11.4 else p.q2
-        T(x,'第%d問'%(l+1) if u<1.6 else q,76 if len(q)<11 else 66,FG,540,300,back(u/.6) if u<1.6 else back((u-1.6)/.6)*ex)
+        if d0 and u<8:
+            T(x,q,min(112,940/len(q)),AC,540,300,pu); T(x,'5問目が本番',62,FG,540,1475,1-sm((u-7)/.6))
+        else: T(x,'第%d問'%(l+1) if u<1.6 else q,76 if len(q)<11 else 66,FG,540,300,back(u/.6) if u<1.6 else back((u-1.6)/.6)*ex)
         if ASK<=u<REV: w=1-(u-ASK)/(REV-ASK); x.new_path(); rr(x,190,1475,700,26,13); col(x,PN); x.fill(); x.new_path(); rr(x,190,1475,max(26,700*w),26,13); col(x,AC); x.fill()
         if u>=REV+.1: T(x,'正解 '+p.ans if not isinstance(p,Gear) else '正解 '+p.sayans,92,AC,540,1490,back((u-REV-.1)/.6)*ex)
     else:
-        u=b-128; o=1-sm((u-15)/.5)
+        u=b-EN; o=1-sm((u-15)/.5)
         T(x,'何問できた？',130,AC,540,400,back(u/.8)*o*pu)
         for i,(a,r_) in enumerate((('5問','S級'),('4問','A級'),('3問','B級'),('0〜2問','もう1周'))):
             e=back((u-1.2-i*.7)/.6)*o
@@ -279,8 +286,8 @@ def audio(out):
         t=np.arange(int(d*sr))/sr; return sum(np.sin(2*np.pi*f(m)*k*t)*(np.sin(np.pi*k*du)/k) for k in range(1,K+1))*np.exp(-t*dec)*np.minimum(1,t/.004)*np.minimum(1,(d-t)/.01)
     t=np.arange(int(.24*sr))/sr; K=np.sin(2*np.pi*(46*t+9*(1-np.exp(-t*30))/3))*np.exp(-t*14); hp=np.diff(rng.standard_normal(sr),prepend=0); ex=lambda d,k:hp[:int(d*sr)]*np.exp(-np.arange(int(d*sr))/sr*k)
     tr=rd.randint(-4,4); prog=rd.choice([[57,57,53,55],[57,53,60,55],[50,57,53,55],[57,55,53,52]]); mn={57,50,52}; st=rd.randrange(3); pat=[rd.randrange(4) for _ in range(16)]; du=rd.choice([.12,.25,.5]); br=[rd.random()<.55 for _ in range(16)]
-    for b in range(144):
-        ro=prog[(b//4)%4]+tr; m3=3 if prog[(b//4)%4] in mn else 4; tri=[0,m3,7,12]; T0=b*BT; u=(b-8)%24 if 8<=b<128 else 0; q=8<=b<128 and ASK<=u<REV
+    for b in range(136+O):
+        ro=prog[(b//4)%4]+tr; m3=3 if prog[(b//4)%4] in mn else 4; tri=[0,m3,7,12]; T0=b*BT; u=(b-O)%24 if O<=b<EN else 0; q=O<=b<EN and ASK<=u<REV
         if not q and (st!=1 or b%4!=3): add(mus,T0,K,.55)
         if b%2 and not q: add(mus,T0,ex(.15,28),.1)
         add(mus,T0+BT/2,ex(.05,90),.09)
@@ -292,13 +299,13 @@ def audio(out):
         for k in range(4):
             if br[((b%4)*4+k+5)%16] or st==0: add(mus,T0+k*BT/4,pl(ro+12+tri[pat[(b%4)*4+k]],BT*.6,du,12),.035 if q else .06)
     for i in range(5):
-        for j,m in enumerate((72,76,79,84)): add(fx,(8+24*i+REV)*BT+j*.05,pl(m,.7,.5,5),.11)
+        for j,m in enumerate((72,76,79,84)): add(fx,(O+24*i+REV)*BT+j*.05,pl(m,.7,.5,5),.11)
     INTRO={'track':'このコマ、最後まで追えますか？','rot':'回すと同じ形、見抜けますか？','gear':'最後の歯車、どっちに回る？','count':'一瞬で、何個あるか分かりますか？','laser':'この光、どこから出るでしょう？','mem':'光った順番、覚えられますか？','mix':'全部ちがう5問、何問解けますか？'}[KIND]
     say=[(.1,INTRO)]
-    for i,p in enumerate(PZ): say+=[((8+24*i)*BT+.05,'第%d問。'%(i+1)+(p.say if i==0 or KIND in('mix','count') else '')),((8+24*i+REV)*BT+.2,'正解は、%s'%p.sayans)]
+    for i,p in enumerate(PZ): say+=([] if O==0 and i==0 else [((O+24*i)*BT+.05,'第%d問。'%(i+1)+(p.say if i==0 or KIND in('mix','count') else ''))])+[((O+24*i+REV)*BT+.2,'正解は、%s'%p.sayans)]
     for i,p in enumerate(PZ):
-        if isinstance(p,Mem): say.append(((8+24*i+11.6)*BT,'%d番目は？'%(p.k+1)))
-    say+=[(128*BT+.1,'何問、できましたか？'),(133*BT,'正解した数を、コメントで教えてください')]
+        if isinstance(p,Mem): say.append(((O+24*i+11.6)*BT,'%d番目は？'%(p.k+1)))
+    say+=[(EN*BT+.1,'何問、できましたか？'),((EN+5)*BT,'正解した数を、コメントで教えてください')]
     for T0,s in say: v=pyopenjtalk.tts(s,speed=1.15,half_tone=-1)[0]; i=np.where(abs(v)>300)[0]; v=v[i[0]:i[-1]+2000]; add(vo,T0,v/abs(v).max()*.9,1)
     for b in(mus,fx): b[:2*sr]+=b[n:n+2*sr]
     e=np.convolve(np.abs(vo[:n:48]),np.ones(150)/150,'same'); g=np.interp(np.arange(n),np.arange(len(e))*48,1-.5*np.clip(e/.06,0,1))
@@ -308,6 +315,6 @@ def video(o):
     for n in range(N): p.stdin.write(rgb(frame(n)).tobytes())
     p.stdin.close(); assert p.wait()==0
 if MODE=='s':
-    bs=[1,8+5,8+24*2+9,8+24*2+17,8+24*4+6,8+24*4+17,8+24*4+22,136]; ims=[cv2.resize(rgb(frame(int(b*BT*FPS))),(270,480),interpolation=3) for b in bs]; cv2.imwrite(f's{EP}.png',cv2.cvtColor(np.hstack(ims),4))
+    bs=[1,O+5,O+24*2+9,O+24*2+17,O+24*4+6,O+24*4+17,O+24*4+22,EN+8]; ims=[cv2.resize(rgb(frame(int(b*BT*FPS))),(270,480),interpolation=3) for b in bs]; cv2.imwrite(f's{EP}.png',cv2.cvtColor(np.hstack(ims),4))
 else:
     v=f'k{EP}.v.mp4'; video(v); audio(f'k{EP}.wav'); o=f'out/ジオメトリー検定_{EP:02d}.mp4'; subprocess.check_call(['ffmpeg','-y','-loglevel','error','-i',v,'-i',f'k{EP}.wav','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-c:a','aac','-b:a','192k','-movflags','+faststart',o]); os.remove(v); os.remove(f'k{EP}.wav'); print(EP,KIND,round(TOTAL,1),[p.ans for p in PZ])
