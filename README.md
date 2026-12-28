@@ -6,4 +6,4 @@
 
 必要: ffmpeg, Noto Sans CJK JP Black, `pip install numpy scipy opencv-python-headless cairocffi pyopenjtalk`
 
-音声: HTS Voice "Mei" (MMDAgent / 名古屋工業大学) CC BY 3.0
+音声: HTS Voice "Mei" © 名古屋工業大学 (MMDAgent) CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ (動画の最後の画面と YouTube の説明文に表記。TikTok の投稿文には入れない)

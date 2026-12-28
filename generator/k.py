@@ -277,6 +277,7 @@ def frame(n):
             e=back((u-1.2-i*.7)/.6)*o
             if e>.01: x.save(); x.translate(540,640+i*175); x.scale(e,e); x.new_path(); rr(x,-380,-72,760,144,24); col(x,AC if i==0 else PN); x.fill(); T(x,a,72,BGc if i==0 else FG,-215,0); T(x,r_,86,BGc if i==0 else FG,170,0); x.restore()
         T(x,'コメントで自己申告',64,FG,540,1400,back((u-5)/.6)*o)
+        if EP!=1 and u>1: put(x,text('音声 HTS Voice "Mei" © 名古屋工業大学 MMDAgent・CC BY 3.0',28,tuple(a*.35+b*.65 for a,b in zip(BGc,FG)),0),540,1500,o)  # 音声の利用条件。消さない
     return sf
 def audio(out):
     sr=48000; n=int(round(N/FPS*sr)); rng=np.random.default_rng(EP); B=lambda:np.zeros(n+2*sr); mus,fx,vo=B(),B(),B()
