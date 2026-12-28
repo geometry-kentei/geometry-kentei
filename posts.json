@@ -39,11 +39,12 @@
  "05": {
   "kind": "laser",
   "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/05.mp4",
-  "tiktok_caption": "この光、どこから出る?【ジオメトリー検定 #05】\n5問目が本番。\n💬 何問目で迷子になった?数字だけでコメントしてね\n#脳トレ #クイズ #パズル #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_caption": "この光、どこから出る?【ジオメトリー検定 #05】\n5問目が本番。\n💬 【投票】次に増やしてほしいのは?\nA 歯車 / B 記憶 / C 個数\nA・B・Cでコメントしてね。多かったものを増やします\n#脳トレ #クイズ #パズル #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "youtube_title": "この光、どこから出る?【ジオメトリー検定 #05】 #Shorts",
-  "youtube_description": "5問目が本番。\n💬 何問目で迷子になった?数字だけでコメントしてね\n#脳トレ #クイズ #パズル #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "youtube_description": "5問目が本番。\n💬 【投票】次に増やしてほしいのは?\nA 歯車 / B 記憶 / C 個数\nA・B・Cでコメントしてね。多かったものを増やします\n#脳トレ #クイズ #パズル #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "tiktok_posted": null,
-  "youtube_posted": null
+  "youtube_posted": null,
+  "poll": "gear_mem_count"
  },
  "06": {
   "kind": "mem",
@@ -84,11 +85,12 @@
  "10": {
   "kind": "gear",
   "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/10.mp4",
-  "tiktok_caption": "最後の歯車はどっち回り?【ジオメトリー検定 #10】\n5問目が本番。\n💬 どうやって解いた?自分なりの解き方をコメントで教えて\n#脳トレ #クイズ #なぞとき #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_caption": "最後の歯車はどっち回り?【ジオメトリー検定 #10】\n5問目が本番。\n💬 【投票】難しさはどう?\nA もっと難しく / B 今がいい / C もう少しやさしく\nA・B・Cでコメントしてね。結果を次の動画に反映します\n#脳トレ #クイズ #なぞとき #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "youtube_title": "最後の歯車はどっち回り?【ジオメトリー検定 #10】 #Shorts",
-  "youtube_description": "5問目が本番。\n💬 どうやって解いた?自分なりの解き方をコメントで教えて\n#脳トレ #クイズ #なぞとき #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "youtube_description": "5問目が本番。\n💬 【投票】難しさはどう?\nA もっと難しく / B 今がいい / C もう少しやさしく\nA・B・Cでコメントしてね。結果を次の動画に反映します\n#脳トレ #クイズ #なぞとき #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "tiktok_posted": null,
-  "youtube_posted": null
+  "youtube_posted": null,
+  "poll": "difficulty"
  },
  "11": {
   "kind": "count",
@@ -129,11 +131,12 @@
  "15": {
   "kind": "track",
   "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/15.mp4",
-  "tiktok_caption": "最後まで追える?印のコマはどれ【ジオメトリー検定 #15】\n5問目が本番。\n💬 何問目で見失った?数字だけでコメントしてね\n#脳トレ #クイズ #動体視力 #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_caption": "最後まで追える?印のコマはどれ【ジオメトリー検定 #15】\n5問目が本番。\n💬 【募集】「こんな図形問題が見たい」をコメントで教えて。\nできそうなものは動画にします\n#脳トレ #クイズ #動体視力 #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "youtube_title": "最後まで追える?印のコマはどれ【ジオメトリー検定 #15】 #Shorts",
-  "youtube_description": "5問目が本番。\n💬 何問目で見失った?数字だけでコメントしてね\n#脳トレ #クイズ #動体視力 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "youtube_description": "5問目が本番。\n💬 【募集】「こんな図形問題が見たい」をコメントで教えて。\nできそうなものは動画にします\n#脳トレ #クイズ #動体視力 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "tiktok_posted": null,
-  "youtube_posted": null
+  "youtube_posted": null,
+  "poll": "request"
  },
  "16": {
   "kind": "rot",
@@ -174,11 +177,12 @@
  "20": {
   "kind": "mem",
   "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/20.mp4",
-  "tiktok_caption": "光った順番、覚えてる?【ジオメトリー検定 #20】\n5問目が本番。\n💬 何番目まで覚えていられた?数字だけでコメントしてね\n#脳トレ #クイズ #記憶力 #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_caption": "光った順番、覚えてる?【ジオメトリー検定 #20】\n5問目が本番。\n💬 【投票】次に増やしてほしいのは?\nA 追跡 / B 回転 / C 反射\nA・B・Cでコメントしてね。多かったものを増やします\n#脳トレ #クイズ #記憶力 #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "youtube_title": "光った順番、覚えてる?【ジオメトリー検定 #20】 #Shorts",
-  "youtube_description": "5問目が本番。\n💬 何番目まで覚えていられた?数字だけでコメントしてね\n#脳トレ #クイズ #記憶力 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "youtube_description": "5問目が本番。\n💬 【投票】次に増やしてほしいのは?\nA 追跡 / B 回転 / C 反射\nA・B・Cでコメントしてね。多かったものを増やします\n#脳トレ #クイズ #記憶力 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "tiktok_posted": null,
-  "youtube_posted": null
+  "youtube_posted": null,
+  "poll": "track_rot_laser"
  },
  "21": {
   "kind": "mix",
@@ -219,11 +223,12 @@
  "25": {
   "kind": "count",
   "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/25.mp4",
-  "tiktok_caption": "一瞬で何個あるか分かる?【ジオメトリー検定 #25】\n5問目が本番。\n💬 5問目、いくつに見えた?正直な数をコメントで\n#脳トレ #クイズ #瞬間記憶 #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_caption": "一瞬で何個あるか分かる?【ジオメトリー検定 #25】\n5問目が本番。\n💬 【投票】考える時間はどう?\nA もっと短く / B 今がいい / C もっと長く\nA・B・Cでコメントしてね。結果を次の動画に反映します\n#脳トレ #クイズ #瞬間記憶 #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "youtube_title": "一瞬で何個あるか分かる?【ジオメトリー検定 #25】 #Shorts",
-  "youtube_description": "5問目が本番。\n💬 5問目、いくつに見えた?正直な数をコメントで\n#脳トレ #クイズ #瞬間記憶 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "youtube_description": "5問目が本番。\n💬 【投票】考える時間はどう?\nA もっと短く / B 今がいい / C もっと長く\nA・B・Cでコメントしてね。結果を次の動画に反映します\n#脳トレ #クイズ #瞬間記憶 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "tiktok_posted": null,
-  "youtube_posted": null
+  "youtube_posted": null,
+  "poll": "tempo"
  },
  "26": {
   "kind": "laser",
@@ -264,10 +269,11 @@
  "30": {
   "kind": "rot",
   "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/30.mp4",
-  "tiktok_caption": "回すと同じ形、見抜ける?【ジオメトリー検定 #30】\n5問目が本番。\n💬 何問目で迷った?数字だけでコメントしてね\n#脳トレ #クイズ #空間認識 #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_caption": "回すと同じ形、見抜ける?【ジオメトリー検定 #30】\n5問目が本番。\n💬 【募集】一番好きだった問題と、見てみたい問題をコメントで教えて。\nできそうなものは動画にします\n#脳トレ #クイズ #空間認識 #図形\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "youtube_title": "回すと同じ形、見抜ける?【ジオメトリー検定 #30】 #Shorts",
-  "youtube_description": "5問目が本番。\n💬 何問目で迷った?数字だけでコメントしてね\n#脳トレ #クイズ #空間認識 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "youtube_description": "5問目が本番。\n💬 【募集】一番好きだった問題と、見てみたい問題をコメントで教えて。\nできそうなものは動画にします\n#脳トレ #クイズ #空間認識 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
   "tiktok_posted": null,
-  "youtube_posted": null
+  "youtube_posted": null,
+  "poll": "request"
  }
 }
