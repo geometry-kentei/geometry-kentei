@@ -7,6 +7,7 @@ D=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(D)
 KS=['track','rot','gear','count','laser','mem','mix']
 K=dict(zip(KS,[('最後まで追える?印のコマはどれ','#動体視力'),('回すと同じ形、見抜ける?','#空間認識'),('最後の歯車はどっち回り?','#なぞとき'),('一瞬で何個あるか分かる?','#瞬間記憶'),('この光、どこから出る?','#パズル'),('光った順番、覚えてる?','#記憶力'),('全部ちがう5問、何問解ける?','#頭の体操')]))
 SEL=sys.argv[3].split(',') if len(sys.argv)>3 and sys.argv[3] else None; HOOK=sys.argv[4] if len(sys.argv)>4 else 'title'
+K['area']=('面積が一番大きいのはどれ?','#錯覚')  # 番号順の7種類(KS)には入れない。種類に area と書いたときだけ作る
 # 音声のクレジットは動画の最後の画面(k.py)と YouTube の説明文に入れる。TikTok の投稿文には入れない(見栄えのため、利用者の希望)
 CR='音声: HTS Voice "Mei" (MMDAgent / 名古屋工業大学) CC BY 3.0'
 P=os.path.join(R,'posts.json'); J=json.load(open(P)) if os.path.exists(P) else {}

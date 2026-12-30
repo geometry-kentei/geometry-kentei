@@ -224,14 +224,62 @@ class Mem:
                     x.save(); x.translate(X,Y); x.rotate(-a); badge(x,'ABCD'[s.o.index((i,j))],0,0,0,back((u-ASK)/.6),52); x.restore()
                 elif u>=REV and (i,j) in s.sq: pass
         x.restore()
+def star_pts(name):
+    """中心から見て1周する形を、角度0.5度ごとの点にする(面積1にそろえる)"""
+    V={'triangle':[(cos(2*pi*i/3-pi/2),sin(2*pi*i/3-pi/2)) for i in range(3)],'square':[(-1,-1),(1,-1),(1,1),(-1,1)],'bar':[(-3,-1),(3,-1),(3,1),(-3,1)],
+       'circle':[(cos(2*pi*i/180),sin(2*pi*i/180)) for i in range(180)],'ellipse':[(2.1*cos(2*pi*i/180),sin(2*pi*i/180)) for i in range(180)],
+       'star':[((1 if i%2==0 else .5)*cos(pi*i/5-pi/2),(1 if i%2==0 else .5)*sin(pi*i/5-pi/2)) for i in range(10)],
+       'cross':[(-1,-3),(1,-3),(1,-1),(3,-1),(3,1),(1,1),(1,3),(-1,3),(-1,1),(-3,1),(-3,-1),(-1,-1)],
+       'half':[(cos(pi*i/90),sin(pi*i/90)-.42) for i in range(91)],'hexagon':[(cos(pi*i/3),sin(pi*i/3)) for i in range(6)]}[name]
+    P=[]
+    for k in range(720):
+        a=2*pi*k/720; dx,dy=cos(a),sin(a); best=0
+        for (ax,ay),(bx,by) in zip(V,V[1:]+V[:1]):
+            ex,ey=bx-ax,by-ay; D=dx*ey-dy*ex
+            if abs(D)<1e-12: continue
+            t=(ax*ey-ay*ex)/D; w=(ax*dy-ay*dx)/D
+            if t>0 and -1e-9<=w<=1+1e-9: best=max(best,t)
+        P.append((best*dx,best*dy))
+    k=shoe(P)**-.5; return [(a*k,b*k) for a,b in P]
+def shoe(P): return abs(sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(P,P[1:]+P[:1])))/2
+class Area:
+    """面積くらべ。正解の発表では、面積を変えずに同じ幅の柱へ変え、高さで比べられるようにする"""
+    q='面積が大きいのは？'; say='面積が一番大きいのは、どれ'; hook='広いのは/どっち？'
+    def __init__(s,l,rd):
+        s.n=n=[2,2,3,3,4][l]; m=[1.45,1.32,1.25,1.18,1.12][l]; s.m=m; base=[62000,62000,44000,44000,44000][l]
+        nm=rd.sample(['triangle','square','bar','circle','ellipse','star','cross','half','hexagon'],n); s.ai=rd.randrange(n)
+        lo=[1/m]+[rd.uniform(.72,1/m) for _ in range(n-2)]; rd.shuffle(lo); s.S=[]; s.nm=nm  # 1位と2位の差は必ず m 倍
+        for i in range(n): s.S.append(base if i==s.ai else base*lo.pop())
+        s.P=[[(a*z**.5,b*z**.5) for a,b in star_pts(k)] for k,z in zip(nm,s.S)]
+        s.a0=[rd.uniform(0,2*pi) for _ in nm]; s.w=[rd.choice([-1,1])*rd.uniform(.05,.09) for _ in nm]
+        s.xy={2:[(-240,-20),(240,-20)],3:[(-240,-200),(240,-200),(0,190)],4:[(-235,-215),(235,-215),(-235,205),(235,205)]}[n]
+        s.ans='ABCD'[s.ai]; s.sayans=['エー','ビー','シー','ディー'][s.ai]
+        s.bw={2:170,3:125,4:125}[n]; s.bx=[(i-(n-1)/2)*{2:330,3:270,4:225}[n] for i in range(n)]
+    def draw(s,x,u):
+        f=sm((u-REV)/1.4); y1=370
+        for i in range(s.n):
+            e=back((u-.4-i*.35)/.8)
+            if e<=.01: continue
+            a=s.a0[i]+s.w[i]*min(u,REV); X0,Y0=s.xy[i]; hh=s.S[i]/s.bw; x.new_path()
+            for k,(px,py) in enumerate(s.P[i]):
+                X=X0+(px*cos(a)-py*sin(a))*e; Y=Y0+(px*sin(a)+py*cos(a))*e
+                if f>0:
+                    t=2*pi*k/720+a; g=min(s.bw/2/max(1e-9,abs(cos(t))),hh/2/max(1e-9,abs(sin(t)))); X+=(s.bx[i]+g*cos(t)-X)*f; Y+=(y1-hh/2+g*sin(t)-Y)*f
+                x.line_to(CX+X,CY+Y)
+            x.close_path(); on=i==s.ai; col(x,AC if u>=REV and on else (DM if u>=REV else FG)); x.fill()
+            bxx,byy=X0+(s.bx[i]-X0)*f,Y0+(y1+62-Y0)*f; k=e
+            x.new_path(); x.arc(CX+bxx,CY+byy,42*k,0,7); col(x,AC if u>=REV and on else BGc); x.fill()
+            T(x,'ABCD'[i],50,BGc if u>=REV and on else FG,CX+bxx,CY+byy,k)
+            if f>=1: T(x,'%d'%round(100*s.S[i]/s.S[s.ai]),64,FG,CX+s.bx[i],CY+y1-hh-50,back((u-REV-1.4)/.5))
+        if u>=REV+.6: T(x,'同じ幅にそろえて、高さでくらべると…',44,FG,CX,CY+545,back((u-REV-.6)/.5))
 CLS=dict(track=Track,rot=Rot,gear=Gear,count=Count,laser=Laser,mem=Mem)
-o_=list(CLS); 
+o_=list(CLS); CLS['area']=Area  # mix の抽選は前からの6種類だけ。新しい種類は抽選に入れない
 if KIND=='mix': rd.shuffle(o_); ks=o_[:5]
 else: ks=[KIND]*5
 PZ=[CLS[k](l,rd) for l,k in enumerate(ks)]; demo=CLS[ks[2]](2,random.Random(EP+999))
 HK={'mix':'頭の体操/じゃない'}.get(KIND,PZ[2].hook)
 if KIND=='mix': HK='全部ちがう/5問テスト'
-NAME={'track':'追跡','rot':'回転','gear':'歯車','count':'個数','laser':'反射','mem':'記憶','mix':'総合'}[KIND]
+NAME={'track':'追跡','rot':'回転','gear':'歯車','count':'個数','laser':'反射','mem':'記憶','mix':'総合','area':'面積'}[KIND]
 def bg(x,t):
     x.set_source_rgb(*BGc); x.paint(); x.save(); x.translate(540,CY); a=2*pi*t/TOTAL; col(x,FG,.05)
     if BGST==0:
@@ -304,7 +352,7 @@ def audio(out):
             if br[((b%4)*4+k+5)%16] or st==0: add(mus,T0+k*BT/4,pl(ro+12+tri[pat[(b%4)*4+k]],BT*.6,du,12),.035 if q else .06)
     for i in range(5):
         for j,m in enumerate((72,76,79,84)): add(fx,(O+24*i+REV)*BT+j*.05,pl(m,.7,.5,5),.11)
-    INTRO={'track':'このコマ、最後まで追えますか？','rot':'回すと同じ形、見抜けますか？','gear':'最後の歯車、どっちに回る？','count':'一瞬で、何個あるか分かりますか？','laser':'この光、どこから出るでしょう？','mem':'光った順番、覚えられますか？','mix':'全部ちがう5問、何問解けますか？'}[KIND]
+    INTRO={'track':'このコマ、最後まで追えますか？','rot':'回すと同じ形、見抜けますか？','gear':'最後の歯車、どっちに回る？','count':'一瞬で、何個あるか分かりますか？','laser':'この光、どこから出るでしょう？','mem':'光った順番、覚えられますか？','mix':'全部ちがう5問、何問解けますか？','area':'面積が一番大きいのは、どれ？'}[KIND]
     if HOOK=='neg': INTRO='5問目、たぶん間違えます。'+PZ[0].say
     say=[(.1,INTRO)]
     for i,p in enumerate(PZ): say+=([] if O==0 and i==0 else [((O+24*i)*BT+.05,'第%d問。'%(i+1)+(p.say if i==0 or KIND in('mix','count') else ''))])+[((O+24*i+REV)*BT+.2,'正解は、%s'%p.sayans)]

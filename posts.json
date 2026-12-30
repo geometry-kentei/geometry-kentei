@@ -334,5 +334,28 @@
   "youtube_posted": null,
   "hook": "neg",
   "order": 3.3
+ },
+ "36": {
+  "kind": "area",
+  "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/36.mp4",
+  "tiktok_caption": "面積が一番大きいのはどれ?【ジオメトリー検定 #36】\n5問目が本番。\n💬 5問目、パッと見で選んだのはどれ?A〜Dでコメントしてね\n#脳トレ #クイズ #錯覚 #図形",
+  "youtube_title": "面積が一番大きいのはどれ?【ジオメトリー検定 #36】 #Shorts",
+  "youtube_description": "5問目が本番。\n💬 5問目、パッと見で選んだのはどれ?A〜Dでコメントしてね\n#脳トレ #クイズ #錯覚 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_posted": null,
+  "youtube_posted": null,
+  "hook": "direct",
+  "order": 3.4
+ },
+ "37": {
+  "kind": "area",
+  "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/37.mp4",
+  "tiktok_caption": "面積が一番大きいのはどれ?【ジオメトリー検定 #37】\n5問目が本番。\n💬 【投票】この「面積くらべ」、また見たい?\n「見たい」か「別の問題がいい」でコメントしてね。多かったほうに合わせて次の本数を決めます\n#脳トレ #クイズ #錯覚 #図形",
+  "youtube_title": "面積が一番大きいのはどれ?【ジオメトリー検定 #37】 #Shorts",
+  "youtube_description": "5問目が本番。\n💬 【投票】この「面積くらべ」、また見たい?\n「見たい」か「別の問題がいい」でコメントしてね。多かったほうに合わせて次の本数を決めます\n#脳トレ #クイズ #錯覚 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_posted": null,
+  "youtube_posted": null,
+  "hook": "direct",
+  "order": 5.3,
+  "poll": "area_more"
  }
 }
