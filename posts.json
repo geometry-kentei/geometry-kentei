@@ -407,5 +407,53 @@
   "hook": "direct",
   "length": "short",
   "order": 3.5
+ },
+ "42": {
+  "kind": "spin",
+  "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/42.mp4",
+  "tiktok_caption": "この階段、どっちに回って見える?【ジオメトリー検定 #42】\n💬 最初に見えたのは、A(手前が右へ)?B(手前が左へ)?コメントで教えてください。\n#脳トレ #クイズ #錯視 #図形",
+  "youtube_title": "この階段、どっちに回って見える?【ジオメトリー検定 #42】 #Shorts",
+  "youtube_description": "💬 最初に見えたのは、A(手前が右へ)?B(手前が左へ)?コメントで教えてください。\n#脳トレ #クイズ #錯視 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_posted": null,
+  "youtube_posted": null,
+  "hook": "direct",
+  "length": "short",
+  "order": 3.9
+ },
+ "43": {
+  "kind": "spin",
+  "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/43.mp4",
+  "tiktok_caption": "このばね、どっちに回って見える?【ジオメトリー検定 #43】\n💬 最初に見えたのは、A(手前が右へ)?B(手前が左へ)?コメントで教えてください。\n#脳トレ #クイズ #錯視 #図形",
+  "youtube_title": "このばね、どっちに回って見える?【ジオメトリー検定 #43】 #Shorts",
+  "youtube_description": "💬 最初に見えたのは、A(手前が右へ)?B(手前が左へ)?コメントで教えてください。\n#脳トレ #クイズ #錯視 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_posted": null,
+  "youtube_posted": null,
+  "hook": "direct",
+  "length": "short",
+  "order": 3.65
+ },
+ "44": {
+  "kind": "spin",
+  "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/44.mp4",
+  "tiktok_caption": "この星、どっちに回って見える?【ジオメトリー検定 #44】\n💬 最初に見えたのは、A(手前が右へ)?B(手前が左へ)?コメントで教えてください。\n#脳トレ #クイズ #錯視 #図形",
+  "youtube_title": "この星、どっちに回って見える?【ジオメトリー検定 #44】 #Shorts",
+  "youtube_description": "💬 最初に見えたのは、A(手前が右へ)?B(手前が左へ)?コメントで教えてください。\n#脳トレ #クイズ #錯視 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_posted": null,
+  "youtube_posted": null,
+  "hook": "direct",
+  "length": "short",
+  "order": 3.55
+ },
+ "45": {
+  "kind": "spin",
+  "video_url": "https://raw.githubusercontent.com/geometry-kentei/geometry-kentei/main/videos/45.mp4",
+  "tiktok_caption": "この歯車、どっちに回って見える?【ジオメトリー検定 #45】\n💬 最初に見えたのは、A(手前が右へ)?B(手前が左へ)?コメントで教えてください。\n#脳トレ #クイズ #錯視 #図形",
+  "youtube_title": "この歯車、どっちに回って見える?【ジオメトリー検定 #45】 #Shorts",
+  "youtube_description": "💬 最初に見えたのは、A(手前が右へ)?B(手前が左へ)?コメントで教えてください。\n#脳トレ #クイズ #錯視 #図形\n\n音声: HTS Voice \"Mei\" (MMDAgent / 名古屋工業大学) CC BY 3.0",
+  "tiktok_posted": null,
+  "youtube_posted": null,
+  "hook": "direct",
+  "length": "short",
+  "order": 3.85
  }
 }

@@ -13,6 +13,7 @@ NB=32 if SHORT else 136+O  # 全体の拍数
 BPM=rd.choice([124,126,128,130]); BT=60/BPM; TOTAL=NB*BT; N=round(TOTAL*FPS)
 TH=[('14182b','f4efe6','ff5c39','3fb8ff'),('0f2e28','f1f3e4','d8f34e','ff8a5c'),('2a1230','fbeee0','ffb000','ff5f8f'),('f1ece0','1b1a22','e5322d','1d5cff'),('1a35d6','ffffff','ffe14a','ff7a59'),('1d1f21','f2f2ee','3fe0c5','ffc247'),('e9c53a','1c1a14','c2261c','1742b8')]
 BGc,FG,AC,A2=[h(q) for q in TH[(EP*3+(EP-1)//7)%7]]; BGST=(EP+(EP-1)//7)%4
+if KIND=='spin': BGc,FG,AC,A2=[h(q) for q in [('06070f','f4f6ff','ffb000','3fd0ff'),('0a0610','fbf3ff','ff6f91','6fe3c1'),('050b0c','f1fffb','d8f34e','ff8a5c'),('0b0807','fff8ee','ff7a3d','6fb7ff')][EP%4]]  # 暗い背景で、図形だけを目立たせる
 PN=tuple(a*.88+b*.12 for a,b in zip(BGc,FG)); DM=tuple(a*.6+b*.4 for a,b in zip(BGc,FG))
 sm=lambda p:(lambda q:q*q*(3-2*q))(min(1,max(0,p))); cl=lambda p:min(1,max(0,p))
 CX,CY=540,830; ASK,REV=14,19
@@ -274,16 +275,68 @@ class Area:
             T(x,'ABCD'[i],50,BGc if u>=REV and on else FG,CX+bxx,CY+byy,k)
             if f>=1: T(x,'%d'%round(100*s.S[i]/s.S[s.ai]),64,FG,CX+s.bx[i],CY+y1-hh-50,back((u-REV-1.4)/.5))
         if u>=REV+.6: T(x,'同じ幅にそろえて、高さでくらべると…',44,FG,CX,CY+545,back((u-REV-.6)/.5))
+class Spin:
+    """どっち回りにも見える立体(点の集まり)。遠近も前後の重なりも描かないので、2つの回り方の画像は完全に同じ。どちらも正解。約15秒の短い動画だけ"""
+    q='どっちに回って見える？'; say=''; hook='どっちに/回ってる？'; ans='AもBも'; sayans='どちらも'
+    def __init__(s,l,rd):
+        g=np.random.default_rng(EP); s.nm=['星','歯車','階段','ばね'][EP%4]; M=9000; z=lambda *a:np.array(a,float)
+        if s.nm in('星','歯車'):
+            if s.nm=='星': V=[((300 if i%2==0 else 130)*cos(pi*i/5-pi/2),(300 if i%2==0 else 130)*sin(pi*i/5-pi/2)) for i in range(10)]; D=70
+            else: V=[((290 if i%4 in(1,2) else 215)*cos(2*pi*i/32),(290 if i%4 in(1,2) else 215)*sin(2*pi*i/32)) for i in range(32)]; D=75
+            V=np.array(V); hole=95 if s.nm=='歯車' else 0; c=[]
+            while len(c)<M*.5:
+                q=g.uniform(-300,300,2)
+                if np.hypot(*q)>hole and cv2.pointPolygonTest(V.astype('f4').reshape(-1,1,2),(float(q[0]),float(q[1])),False)>0: c.append((q[0],q[1],g.choice([-D,D])))
+            E=np.roll(V,-1,0)-V; L=np.hypot(*E.T); i=g.choice(len(V),int(M*.38),p=L/L.sum()); t=g.random(len(i))[:,None]; e=V[i]+E[i]*t; c=[np.array(c),np.c_[e,g.uniform(-D,D,len(e))]]
+            e=V[i]+E[i]*g.random(len(i))[:,None]; c.append(np.c_[e,g.choice([-D,D],len(e))])
+            if hole: a=g.uniform(0,2*pi,1500); c.append(np.c_[hole*np.cos(a),hole*np.sin(a),g.uniform(-D,D,1500)])
+            s.P=np.vstack(c)
+        elif s.nm=='階段':
+            B=[(x_,y_,0) for x_ in range(4) for y_ in range(x_+1)]; Z=130; c=[]; S=set(B)
+            for bx,by,bz in B:
+                for ax in range(3):
+                    for d in(0,1):
+                        nb=[bx,by,bz]; nb[ax]+=1 if d else -1
+                        if tuple(nb) in S: continue
+                        q=g.random((420,3)); q[:140,(ax+1)%3]=np.round(q[:140,(ax+1)%3]); q[140:280,(ax+2)%3]=np.round(q[140:280,(ax+2)%3]); q[:,ax]=d; c.append((q+[bx-2,by-2,bz-.5])*Z)
+            s.P=np.vstack(c)*[1,-1,1.5]
+        else:
+            t=g.uniform(0,1,11000); a=2*pi*4*t; w=g.uniform(0,2*pi,11000); r=185+34*np.cos(w); s.P=np.c_[r*np.cos(a),(t-.5)*480+32*np.sin(w),r*np.sin(a)]
+        s.tw=5  # 全体での回転数(整数なので、最後から1コマ目へなめらかにつながる)
+    def view(s,b,sg=1,P=None):
+        a=sg*2*pi*s.tw*(b/NB); P=s.P if P is None else P; return P[:,0]*cos(a)+P[:,2]*sin(a),P[:,1],-P[:,0]*sin(a)+P[:,2]*cos(a)
+    def splat(s,sf,b):
+        X,Y,Zz=s.view(b); cue=sm((b-10)/.8)*(1-sm((b-16.4)/.6))-sm((b-17)/.8)*(1-sm((b-23.4)/.6)); near=1/(1+np.exp(-Zz*(1 if cue>0 else -1)/35)); w=1-abs(cue)+abs(cue)*(.07+1.75*near)
+        im=np.zeros((H,W),'f4'); px=np.round(CX+X*1.3).astype(int); py=np.round(775+Y*1.3).astype(int)
+        for dx in(0,1):
+            for dy in(0,1): np.add.at(im,(py+dy,px+dx),w.astype('f4'))
+        im=np.clip(im*.8+cv2.GaussianBlur(im,(0,0),2)*1.5+cv2.GaussianBlur(im,(0,0),14)*1.1,0,1)[...,None]
+        q=AC if cue>.01 else A2 if cue<-.01 else FG; k=abs(cue); q=np.array([f*(1-k)+a*k for f,a in zip(FG,q)]); sf.flush(); D=np.frombuffer(sf.get_data(),'u1').reshape(H,-1,4); D[:,:W,:3]=(D[:,:W,:3]*(1-im)+im*q[::-1]*255).astype('u1'); sf.mark_dirty()
+    def ring(s,x,d,k,q):
+        """足もとの輪と矢印。d=1 なら手前が右へ"""
+        if k<=.01: return
+        Y0=1185; x.save(); x.translate(CX,Y0); x.scale(1,.26)
+        x.new_path(); x.arc(0,0,350,pi,2*pi); col(x,q,.22*k); x.set_line_width(10); x.stroke(); x.new_path(); x.arc(0,0,350,0,pi); x.restore(); col(x,q,k); x.set_line_width(16); x.stroke()
+        X=CX+d*60; Y=Y0+91; x.new_path(); x.move_to(X+d*52,Y); x.line_to(X-d*30,Y-48); x.line_to(X-d*30,Y+48); x.close_path(); col(x,q,k); x.fill()
+    def film(s,sf,x,b,pu):
+        s.splat(sf,b); A=sm((b-10)/.8)*(1-sm((b-16.4)/.6)); B_=sm((b-17)/.8)*(1-sm((b-23.4)/.6)); s.ring(x,1,A,AC); s.ring(x,-1,B_,A2)
+        if b<24: T(x,s.q,86,FG,540,300)
+        else: T(x,'実は、どっちも正解！',92,FG,540,300,back((b-24)/.6) if b<NB-.5 else 1)
+        for X0,a_,t_,q,on in((300,'A','手前が右へ →',AC,A),(780,'B','手前が左へ ←',A2,B_)):
+            e=1+.1*on; dim=.3 if A+B_-on>.5 else 1; x.push_group(); x.save(); x.translate(X0,1405); x.scale(e,e); x.new_path(); rr(x,-215,-82,430,164,26); col(x,PN); x.fill_preserve(); col(x,q); x.set_line_width(6); x.stroke(); T(x,a_,74,q,0,-30); T(x,t_,44,FG,0,44); x.restore(); x.pop_group_to_source(); x.paint_with_alpha(dim)
+        if b>=24: T(x,'最初に見えたのは？コメントで！',60,AC,540,1550,1)
+        if b>=21: T(x,'音声 HTS Voice "Mei" © 名古屋工業大学 MMDAgent・CC BY 3.0',30,FG,540,205)  # 音声の利用条件。消さない
 CLS=dict(track=Track,rot=Rot,gear=Gear,count=Count,laser=Laser,mem=Mem)
-o_=list(CLS); CLS['area']=Area  # mix の抽選は前からの6種類だけ。新しい種類は抽選に入れない
+o_=list(CLS); CLS['area']=Area; CLS['spin']=Spin  # mix の抽選は前からの6種類だけ。新しい種類は抽選に入れない
 if KIND=='mix': rd.shuffle(o_); ks=o_[:5]
 else: ks=[KIND]*5
+if KIND=='spin': assert SHORT
 if SHORT: assert O==0 and KIND!='mix'; PZ=[CLS[KIND]({'count':2,'area':4}.get(KIND,3),rd)]
 else: PZ=[CLS[k](l,rd) for l,k in enumerate(ks)]
 demo=CLS[ks[2]](2,random.Random(EP+999)); SUB={'count':'5秒で消えます','track':'最後まで目を離さないで','mem':'一度しか光りません'}.get(KIND,'9秒で見抜ける？')
 HK={'mix':'頭の体操/じゃない'}.get(KIND,PZ[-1 if SHORT else 2].hook)
 if KIND=='mix': HK='全部ちがう/5問テスト'
-NAME={'track':'追跡','rot':'回転','gear':'歯車','count':'個数','laser':'反射','mem':'記憶','mix':'総合','area':'面積'}[KIND]
+NAME={'track':'追跡','rot':'回転','gear':'歯車','count':'個数','laser':'反射','mem':'記憶','mix':'総合','area':'面積','spin':'どっち回り'}[KIND]
 def bg(x,t):
     x.set_source_rgb(*BGc); x.paint(); x.save(); x.translate(540,CY); a=2*pi*t/TOTAL; col(x,FG,.05)
     if BGST==0:
@@ -311,7 +364,9 @@ def short(x,u,pu):
     if u>=REV+.1: T(x,'正解 '+(p.sayans if isinstance(p,Gear) else p.ans),92,AC,540,1490,back((u-REV-.1)/.6))
     if u>=21: T(x,'音声 HTS Voice "Mei" © 名古屋工業大学 MMDAgent・CC BY 3.0',30,FG,540,205)  # 音声の利用条件。消さない
 def frame(n):
-    t=n/FPS; b=t/BT; sf,x=mk(W,H); bg(x,t); pu=1+.025*max(0,cos(2*pi*b))
+    t=n/FPS; b=t/BT; sf,x=mk(W,H)
+    if KIND=='spin': x.set_source_rgb(*BGc); x.paint(); PZ[0].film(sf,x,b,1); return sf
+    bg(x,t); pu=1+.025*max(0,cos(2*pi*b))
     if SHORT: short(x,0 if b>NB-.5 else b,pu); return sf
     if O==0 and b>135.5: b=0  # 最後の0.5拍は1コマ目に戻して自然に繰り返す
     if O and (b<8 or b>143.5):
@@ -353,7 +408,7 @@ def audio(out):
     t=np.arange(int(.24*sr))/sr; K=np.sin(2*np.pi*(46*t+9*(1-np.exp(-t*30))/3))*np.exp(-t*14); hp=np.diff(rng.standard_normal(sr),prepend=0); ex=lambda d,k:hp[:int(d*sr)]*np.exp(-np.arange(int(d*sr))/sr*k)
     tr=rd.randint(-4,4); prog=rd.choice([[57,57,53,55],[57,53,60,55],[50,57,53,55],[57,55,53,52]]); mn={57,50,52}; st=rd.randrange(3); pat=[rd.randrange(4) for _ in range(16)]; du=rd.choice([.12,.25,.5]); br=[rd.random()<.55 for _ in range(16)]
     for b in range(NB):
-        ro=prog[(b//4)%4]+tr; m3=3 if prog[(b//4)%4] in mn else 4; tri=[0,m3,7,12]; T0=b*BT; u=(b-O)%24 if O<=b<EN else 0; q=O<=b<EN and ASK<=u<REV
+        ro=prog[(b//4)%4]+tr; m3=3 if prog[(b//4)%4] in mn else 4; tri=[0,m3,7,12]; T0=b*BT; u=(b-O)%24 if O<=b<EN else 0; q=O<=b<EN and ASK<=u<REV and KIND!='spin'
         if not q and (st!=1 or b%4!=3): add(mus,T0,K,.55)
         if b%2 and not q: add(mus,T0,ex(.15,28),.1)
         add(mus,T0+BT/2,ex(.05,90),.09)
@@ -364,21 +419,22 @@ def audio(out):
                 if [k%2==1,k in(0,3),br[(b%4)*4+k]][st]: add(mus,T0+k*BT/4,pl(ro-24 if ro>52 else ro-12,BT*.3,.5,6,10),.24)
         for k in range(4):
             if br[((b%4)*4+k+5)%16] or st==0: add(mus,T0+k*BT/4,pl(ro+12+tri[pat[(b%4)*4+k]],BT*.6,du,12),.035 if q else .06)
-    for i in range(len(PZ)):
+    for i in range(len(PZ) if KIND!='spin' else 0):
         for j,m in enumerate((72,76,79,84)): add(fx,(O+24*i+REV)*BT+j*.05,pl(m,.7,.5,5),.11)
-    INTRO={'track':'このコマ、最後まで追えますか？','rot':'回すと同じ形、見抜けますか？','gear':'最後の歯車、どっちに回る？','count':'一瞬で、何個あるか分かりますか？','laser':'この光、どこから出るでしょう？','mem':'光った順番、覚えられますか？','mix':'全部ちがう5問、何問解けますか？','area':'面積が一番大きいのは、どれ？'}[KIND]
+    INTRO={'track':'このコマ、最後まで追えますか？','rot':'回すと同じ形、見抜けますか？','gear':'最後の歯車、どっちに回る？','count':'一瞬で、何個あるか分かりますか？','laser':'この光、どこから出るでしょう？','mem':'光った順番、覚えられますか？','mix':'全部ちがう5問、何問解けますか？','area':'面積が一番大きいのは、どれ？','spin':'これ、どっちに回って見えますか？'}[KIND]
     if HOOK=='neg': INTRO='5問目、たぶん間違えます。'+PZ[0].say
     say=[(.1,INTRO)]
     for i,p in enumerate(PZ): say+=([] if O==0 and i==0 else [((O+24*i)*BT+.05,'第%d問。'%(i+1)+(p.say if i==0 or KIND in('mix','count') else ''))])+[((O+24*i+REV)*BT+.2,'正解は、%s'%p.sayans)]
     for i,p in enumerate(PZ):
         if isinstance(p,Mem): say.append(((O+24*i+11.6)*BT,'%d番目は？'%(p.k+1)))
     say+=[((REV+5.2)*BT,'当たった？コメントで教えて')] if SHORT else [(EN*BT+.1,'何問、できましたか？'),((EN+5)*BT,'正解した数を、コメントで教えてください')]
+    if KIND=='spin': say=[(.1,INTRO),(10*BT,'手前が右へ動くと思うと、エー'),(17*BT,'左へ動くと思うと、ビー'),(23.6*BT,'実は、どっちも正解。最初は、どっちだった？')]
     for T0,s in say: v=pyopenjtalk.tts(s,speed=1.15,half_tone=-1)[0]; i=np.where(abs(v)>300)[0]; v=v[i[0]:i[-1]+2000]; add(vo,T0,v/abs(v).max()*.9,1)
     for b in(mus,fx): b[:2*sr]+=b[n:n+2*sr]
     e=np.convolve(np.abs(vo[:n:48]),np.ones(150)/150,'same'); g=np.interp(np.arange(n),np.arange(len(e))*48,1-.5*np.clip(e/.06,0,1))
     Y=np.tanh((vo[:n]+(mus[:n]+fx[:n])*g*.75)*1.05); import scipy.io.wavfile as wf; wf.write(out,sr,(np.stack([Y,Y],1)*32000).astype('i2'))
 def video(o):
-    p=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -vf scale=out_color_matrix=bt709:out_range=tv -c:v libx264 -crf 20 -preset veryfast -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -threads 1 {o}'.split(),stdin=-1)
+    p=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -vf scale=out_color_matrix=bt709:out_range=tv -c:v libx264 -crf {24 if KIND=="spin" else 20} -preset veryfast -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -threads 1 {o}'.split(),stdin=-1)
     for n in range(N): p.stdin.write(rgb(frame(n)).tobytes())
     p.stdin.close(); assert p.wait()==0
 if MODE=='s':
