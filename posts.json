@@ -419,7 +419,7 @@
   "youtube_posted": null,
   "hook": "direct",
   "length": "short",
-  "order": 3.9
+  "order": 3.67
  },
  "43": {
   "kind": "spin",
@@ -456,6 +456,6 @@
   "youtube_posted": null,
   "hook": "direct",
   "length": "short",
-  "order": 3.85
+  "order": 3.66
  }
 }
