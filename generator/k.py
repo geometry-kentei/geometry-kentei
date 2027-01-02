@@ -279,9 +279,14 @@ class Spin:
     """どっち回りにも見える立体(点の集まり)。遠近も前後の重なりも描かないので、2つの回り方の画像は完全に同じ。どちらも正解。約15秒の短い動画だけ"""
     q='どっちに回って見える？'; say=''; hook='どっちに/回ってる？'; ans='AもBも'; sayans='どちらも'
     def __init__(s,l,rd):
-        g=np.random.default_rng(EP); s.nm=['星','歯車','階段','ばね'][EP%4]; M=9000; z=lambda *a:np.array(a,float)
-        if s.nm in('星','歯車'):
+        g=np.random.default_rng(EP); s.nm={46:'ハート',48:'三日月',50:'いなずま'}.get(EP) or ['星','歯車','階段','ばね'][EP%4]; M=9000; z=lambda *a:np.array(a,float)
+        if s.nm in('星','歯車','ハート','三日月','いなずま'):
             if s.nm=='星': V=[((300 if i%2==0 else 130)*cos(pi*i/5-pi/2),(300 if i%2==0 else 130)*sin(pi*i/5-pi/2)) for i in range(10)]; D=70
+            elif s.nm=='ハート': V=[(17.5*16*sin(a)**3,-17.5*(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a))-30) for a in [2*pi*i/90 for i in range(90)]]; D=75
+            elif s.nm=='三日月':  # 外の円弧と、ずらした内側の円弧
+                V=[(290*cos(a)+60,290*sin(a)) for a in [pi*(.3+1.4*i/60) for i in range(61)]]; e0=V[-1]; X0=150; R=math.hypot(e0[0]-X0,e0[1]); q=math.atan2(abs(e0[1]),e0[0]-X0)
+                V+=[(X0+R*cos(a),R*sin(a)) for a in [-q-(2*pi-2*q)*i/60 for i in range(1,60)]]; D=75
+            elif s.nm=='いなずま': V=[(44,-270),(-150,35),(-22,35),(-66,270),(154,-66),(22,-66),(97,-270)]; D=70
             else: V=[((290 if i%4 in(1,2) else 215)*cos(2*pi*i/32),(290 if i%4 in(1,2) else 215)*sin(2*pi*i/32)) for i in range(32)]; D=75
             V=np.array(V); hole=95 if s.nm=='歯車' else 0; c=[]
             while len(c)<M*.5:
@@ -325,7 +330,9 @@ class Spin:
         for X0,a_,t_,q,on in((300,'A','手前が右へ →',AC,A),(780,'B','手前が左へ ←',A2,B_)):
             e=1+.1*on; dim=.3 if A+B_-on>.5 else 1; x.push_group(); x.save(); x.translate(X0,1405); x.scale(e,e); x.new_path(); rr(x,-215,-82,430,164,26); col(x,PN); x.fill_preserve(); col(x,q); x.set_line_width(6); x.stroke(); T(x,a_,74,q,0,-30); T(x,t_,44,FG,0,44); x.restore(); x.pop_group_to_source(); x.paint_with_alpha(dim)
         if b>=24: T(x,'最初に見えたのは？コメントで！',60,AC,540,1550,1)
+        if b>=24 and EP>=46: T(x,FOLLOW,43,FG,540,1640,1)
         if b>=21: T(x,'音声 HTS Voice "Mei" © 名古屋工業大学 MMDAgent・CC BY 3.0',30,FG,540,205)  # 音声の利用条件。消さない
+FOLLOW='毎日、昼と夜に新しい問題！フォローしてね'  # 46番からの短い動画の最後に出す
 CLS=dict(track=Track,rot=Rot,gear=Gear,count=Count,laser=Laser,mem=Mem)
 o_=list(CLS); CLS['area']=Area; CLS['spin']=Spin  # mix の抽選は前からの6種類だけ。新しい種類は抽選に入れない
 if KIND=='mix': rd.shuffle(o_); ks=o_[:5]
@@ -362,6 +369,7 @@ def short(x,u,pu):
     if u<7.4: T(x,SUB,62,FG,540,1475,1-sm((u-7)/.4))
     if ASK<=u<REV: w=1-(u-ASK)/(REV-ASK); x.new_path(); rr(x,190,1475,700,26,13); col(x,PN); x.fill(); x.new_path(); rr(x,190,1475,max(26,700*w),26,13); col(x,AC); x.fill()
     if u>=REV+.1: T(x,'正解 '+(p.sayans if isinstance(p,Gear) else p.ans),92,AC,540,1490,back((u-REV-.1)/.6))
+    if u>=23 and EP>=46: T(x,FOLLOW,43,FG,540,1610,e2)
     if u>=21: T(x,'音声 HTS Voice "Mei" © 名古屋工業大学 MMDAgent・CC BY 3.0',30,FG,540,205)  # 音声の利用条件。消さない
 def frame(n):
     t=n/FPS; b=t/BT; sf,x=mk(W,H)
