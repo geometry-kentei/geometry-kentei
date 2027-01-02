@@ -1964,6 +1964,551 @@
      }
     ],
     "for_ideas": "リクエストと投票はまだ0件。どっち回り(44)へのA、Bのコメントもまだ0件(約2.5時間)。投票つきの動画(05、37)はまだ出ていない"
+   },
+   {
+    "date": "2027-01-02",
+    "measured_at": "2027-01-02 21:40 JST ごろ",
+    "totals": {
+     "tiktok_views": 1574,
+     "youtube_views": 11183,
+     "all_views": 12757,
+     "tiktok_followers": 0,
+     "youtube_subscribers": 7,
+     "change_from_previous_day": {
+      "tiktok_views": 593,
+      "youtube_views": 2530,
+      "all_views": 3123,
+      "tiktok_followers": 0,
+      "youtube_subscribers": 0
+     },
+     "note": "TikTokの1日の増え方は245、161、107、140、593で、これまでで最大。そのうち395回が44の1本。フォロワーは増えていない"
+    },
+    "posting": "38と43の2本が、TikTokとYouTubeの両方に出た。38のYouTubeは昼に上限で出ず、19時台に出し直した",
+    "tiktok": {
+     "01": {
+      "kind": "track",
+      "views": 159,
+      "change_views": 0,
+      "avg_watch_sec": 12.43,
+      "full_watched": 0.0239,
+      "likes": 8,
+      "comments": 2,
+      "shares": 0,
+      "favorites": 1,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.965,
+       "プロフィール": 0.035
+      },
+      "retention": {
+       "1s": 0.78,
+       "2s": 0.53,
+       "3s": 0.43,
+       "5s": 0.33,
+       "10s": 0.24,
+       "15s": 0.18,
+       "26s": 0.14,
+       "37s": 0.12,
+       "48s": 0.09,
+       "59s": 0.07,
+       "63s": 0.03
+      }
+     },
+     "02": {
+      "kind": "rot",
+      "views": 214,
+      "change_views": 2,
+      "avg_watch_sec": 13.07,
+      "full_watched": 0.0226,
+      "likes": 10,
+      "comments": 0,
+      "shares": 0,
+      "favorites": 1,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.984,
+       "プロフィール": 0.016
+      },
+      "retention": {
+       "1s": 0.77,
+       "2s": 0.52,
+       "3s": 0.45,
+       "5s": 0.39,
+       "10s": 0.26,
+       "15s": 0.19,
+       "26s": 0.14,
+       "37s": 0.12,
+       "48s": 0.08,
+       "59s": 0.07,
+       "63s": 0.03
+      }
+     },
+     "03": {
+      "kind": "gear",
+      "views": 114,
+      "change_views": 1,
+      "avg_watch_sec": 9.11,
+      "full_watched": 0.0205,
+      "likes": 0,
+      "comments": 0,
+      "shares": 1,
+      "favorites": 0,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.969,
+       "プロフィール": 0.031
+      },
+      "retention": {
+       "1s": 0.72,
+       "2s": 0.45,
+       "3s": 0.38,
+       "5s": 0.27,
+       "10s": 0.17,
+       "15s": 0.12,
+       "26s": 0.08,
+       "37s": 0.06,
+       "48s": 0.04,
+       "59s": 0.03,
+       "63s": 0.02
+      }
+     },
+     "31": {
+      "kind": "rot",
+      "views": 121,
+      "change_views": 1,
+      "avg_watch_sec": 9.66,
+      "full_watched": 0.0121,
+      "likes": 3,
+      "comments": 2,
+      "shares": 0,
+      "favorites": 0,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.952,
+       "プロフィール": 0.024,
+       "検索": 0.004,
+       "ダイレクトメッセージ": 0.016,
+       "その他": 0.004
+      },
+      "retention": {
+       "1s": 0.64,
+       "2s": 0.46,
+       "3s": 0.39,
+       "5s": 0.32,
+       "10s": 0.22,
+       "15s": 0.16,
+       "26s": 0.1,
+       "37s": 0.08,
+       "48s": 0.05,
+       "59s": 0.03,
+       "63s": 0.02
+      },
+      "hook": "direct"
+     },
+     "32": {
+      "kind": "gear",
+      "views": 75,
+      "change_views": 2,
+      "avg_watch_sec": 6.68,
+      "full_watched": 0.007,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "favorites": 0,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.944,
+       "プロフィール": 0.035,
+       "検索": 0.021
+      },
+      "retention": {
+       "1s": 0.62,
+       "2s": 0.35,
+       "3s": 0.29,
+       "5s": 0.25,
+       "10s": 0.2,
+       "15s": 0.1,
+       "26s": 0.04,
+       "37s": 0.03,
+       "48s": 0.02,
+       "59s": 0.02,
+       "63s": 0
+      },
+      "hook": "direct"
+     },
+     "35": {
+      "kind": "rot",
+      "views": 103,
+      "change_views": 3,
+      "avg_watch_sec": 5.56,
+      "full_watched": 0.0093,
+      "likes": 3,
+      "comments": 2,
+      "shares": 0,
+      "favorites": 0,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.944,
+       "プロフィール": 0.023,
+       "検索": 0.028,
+       "ダイレクトメッセージ": 0.005
+      },
+      "retention": {
+       "1s": 0.62,
+       "2s": 0.32,
+       "3s": 0.28,
+       "5s": 0.22,
+       "10s": 0.14,
+       "15s": 0.07,
+       "26s": 0.04,
+       "37s": 0.03,
+       "48s": 0.02,
+       "59s": 0.02,
+       "63s": 0.01
+      },
+      "hook": "neg"
+     },
+     "36": {
+      "kind": "area",
+      "views": 95,
+      "change_views": 0,
+      "avg_watch_sec": 11.02,
+      "full_watched": 0.0321,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0,
+      "favorites": 0,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.974,
+       "プロフィール": 0.026
+      },
+      "retention": {
+       "1s": 0.71,
+       "2s": 0.5,
+       "3s": 0.37,
+       "5s": 0.29,
+       "10s": 0.24,
+       "15s": 0.18,
+       "26s": 0.15,
+       "37s": 0.12,
+       "48s": 0.09,
+       "59s": 0.06,
+       "63s": 0.02
+      },
+      "hook": "direct",
+      "note": "投稿から約57時間。48時間を過ぎた。伸びは止まった"
+     },
+     "41": {
+      "kind": "track",
+      "views": 133,
+      "change_views": 58,
+      "avg_watch_sec": 6.55,
+      "full_watched": 0.0947,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "favorites": 0,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.988,
+       "プロフィール": 0.008,
+       "検索": 0.004
+      },
+      "retention": {
+       "1s": 0.76,
+       "3s": 0.36,
+       "5s": 0.27,
+       "7s": 0.22,
+       "9s": 0.18,
+       "11s": 0.14,
+       "13s": 0.11,
+       "15s": 0.08
+      },
+      "hook": "direct",
+      "length": "short",
+      "note": "約15秒・1問。投稿から約33.5時間。まだ48時間前"
+     },
+     "44": {
+      "kind": "spin",
+      "views": 429,
+      "change_views": 395,
+      "avg_watch_sec": 8.2,
+      "full_watched": 0.2065,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "favorites": 0,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.993,
+       "プロフィール": 0.006,
+       "検索": 0.001
+      },
+      "retention": {
+       "1s": 0.76,
+       "3s": 0.43,
+       "5s": 0.35,
+       "7s": 0.31,
+       "9s": 0.28,
+       "11s": 0.25,
+       "13s": 0.23,
+       "15s": 0.19
+      },
+      "hook": "direct",
+      "length": "short",
+      "note": "約15秒。投稿から約26.5時間でTikTokの最多。まだ48時間前"
+     },
+     "38": {
+      "kind": "rot",
+      "views": 93,
+      "change_views": 93,
+      "avg_watch_sec": 8.22,
+      "full_watched": 0.0718,
+      "likes": 3,
+      "comments": 1,
+      "shares": 0,
+      "favorites": 0,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.99,
+       "プロフィール": 0,
+       "検索": 0.005,
+       "ダイレクトメッセージ": 0.005
+      },
+      "retention": {
+       "1s": 0.76,
+       "3s": 0.34,
+       "5s": 0.3,
+       "7s": 0.23,
+       "9s": 0.16,
+       "11s": 0.14,
+       "13s": 0.09,
+       "15s": 0.06
+      },
+      "hook": "direct",
+      "length": "short",
+      "note": "約15秒・1問。投稿から約9.5時間。参考値"
+     },
+     "43": {
+      "kind": "spin",
+      "views": 38,
+      "change_views": 38,
+      "avg_watch_sec": 8.43,
+      "full_watched": 0.1875,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "favorites": 0,
+      "new_followers": 0,
+      "sources": {
+       "おすすめ": 0.937,
+       "プロフィール": 0.063
+      },
+      "retention": {
+       "1s": 0.87,
+       "3s": 0.49,
+       "5s": 0.4,
+       "7s": 0.35,
+       "9s": 0.27,
+       "11s": 0.27,
+       "13s": 0.22
+      },
+      "hook": "direct",
+      "length": "short",
+      "note": "どっち回りの2本目。投稿から約2.5時間、38回だけ。参考にしない"
+     }
+    },
+    "youtube": {
+     "01": {
+      "kind": "track",
+      "views": 1198,
+      "change_views": 3,
+      "likes": 5,
+      "comments_including_replies": 4
+     },
+     "02": {
+      "kind": "rot",
+      "views": 1272,
+      "change_views": 2,
+      "likes": 7,
+      "comments_including_replies": 3
+     },
+     "03": {
+      "kind": "gear",
+      "views": 1187,
+      "change_views": 4,
+      "likes": 8,
+      "comments_including_replies": 2
+     },
+     "31": {
+      "kind": "rot",
+      "views": 1172,
+      "change_views": 4,
+      "likes": 13,
+      "comments_including_replies": 0,
+      "hook": "direct"
+     },
+     "32": {
+      "kind": "gear",
+      "views": 904,
+      "change_views": 5,
+      "likes": 5,
+      "comments_including_replies": 0,
+      "hook": "direct"
+     },
+     "35": {
+      "kind": "rot",
+      "views": 1049,
+      "change_views": 7,
+      "likes": 5,
+      "comments_including_replies": 2,
+      "hook": "neg"
+     },
+     "36": {
+      "kind": "area",
+      "views": 1270,
+      "change_views": 254,
+      "likes": 12,
+      "comments_including_replies": 5,
+      "hook": "direct",
+      "note": "投稿から約50.5時間"
+     },
+     "41": {
+      "kind": "track",
+      "views": 806,
+      "change_views": 419,
+      "likes": 5,
+      "comments_including_replies": 0,
+      "hook": "direct",
+      "length": "short",
+      "note": "投稿から約26.5時間"
+     },
+     "44": {
+      "kind": "spin",
+      "views": 1668,
+      "change_views": 1175,
+      "likes": 5,
+      "comments_including_replies": 2,
+      "hook": "direct",
+      "length": "short",
+      "note": "投稿から約26.5時間でYouTubeの最多"
+     },
+     "38": {
+      "kind": "rot",
+      "views": 409,
+      "change_views": 409,
+      "likes": 6,
+      "comments_including_replies": 1,
+      "hook": "direct",
+      "length": "short",
+      "note": "昼の回で出ず、19時台に投稿。約2.5時間の数字"
+     },
+     "43": {
+      "kind": "spin",
+      "views": 248,
+      "change_views": 248,
+      "likes": 0,
+      "comments_including_replies": 0,
+      "hook": "direct",
+      "length": "short",
+      "note": "約2.5時間の数字"
+     },
+     "analytics": {
+      "note": "太平洋時間12月27日から30日の分(31日以降はまだ空)。平均視聴時間は、すぐ飛ばした人を除いた数字とみられ、TikTokとは直接比べない",
+      "by_video": {
+       "35": "平均53.3秒、71%、登録者+2(30日だけ。今回初めて取れた)"
+      },
+      "passed_first_seconds": {
+       "note": "再生のうち、最初の数秒を越えて見られた割合(engaged_views÷views)",
+       "01": 0.41,
+       "02": 0.6,
+       "03": 0.45,
+       "31": 0.6,
+       "32": 0.42,
+       "35": 0.49
+      },
+      "retention": {
+       "35": {
+        "5s": 1.11,
+        "9s": 0.99,
+        "13s": 0.92,
+        "23s": 0.78,
+        "34s": 0.71,
+        "45s": 0.66,
+        "53s": 0.62,
+        "57s": 0.61,
+        "60s": 0.43,
+        "63s": 0.23,
+        "最後": 0.18
+       }
+      },
+      "sources_total": {
+       "ショート": 6400,
+       "検索": 230,
+       "YouTubeのほかのページ": 37,
+       "チャンネル": 18,
+       "外部": 2,
+       "再生リスト": 1,
+       "不明": 4
+      }
+     }
+    },
+    "short_first_look": {
+     "note": "短い4本はどれも48時間前。まだ判断できない",
+     "tiktok_about_33h": "41(短い・追跡)は133回、36(長い・面積)は約33時間の時点で95回、35(長い・回転)は99回",
+     "tiktok_about_9_5h": "38は93回、41は75回、36は67回",
+     "44": "約26.5時間でTikTok 429回、YouTube 1668回と、どちらも全動画の最多。48時間を過ぎた長い7本の最多(TikTok 214回、YouTube 1272回)も上回った。ただし1本だけ",
+     "43_vs_44_at_2_5h": "同じどっち回りで、TikTokは38回と34回、YouTubeは248回と493回。YouTubeの出だしは43が約半分で、2本目も同じように伸びるとはまだ言えない"
+    },
+    "hook_comparison": {
+     "rot_31_vs_35_youtube": "YouTubeでは、35(neg)は最初の数秒を越えた割合が49%で31(direct)の60%より低いが、残った人の平均視聴時間は53.3秒で31の約35秒より長い。TikTokでは35が平均5.6秒、31が9.7秒で逆。1組だけで問題も違うので、まだ判断できない"
+    },
+    "drop_off_estimate": {
+     "note": "推定。TikTokの秒ごとの残りを動画の作りに当てはめた",
+     "long": "長い7本は、最初の3秒で一番多く離れる(3秒の残り28〜45%)。前日までと同じ形",
+     "short_quiz": "41と38は、答えの表示(約9秒)のあとも減り続ける。41は9秒の18%から13秒の11%、38は16%から9%。答えを見たら離れるとみられる",
+     "short_spin": "44は9秒の28%から13秒の23%で、減り方がゆるい。43も27%から22%(38回だけ)。答えを待つ形ではないためとみられる",
+     "youtube": "35も第5問の答えのあとに急に減る(57秒の61%から最後の18%)。ほかの5本と同じ形"
+    },
+    "comments": {
+     "new_total": 6,
+     "by_platform": {
+      "tiktok": 2,
+      "youtube": 4
+     },
+     "counts": {
+      "正解数や問題の数字": 3,
+      "投票": 0,
+      "感想": 1,
+      "リクエスト": 0,
+      "答えの間違いの指摘": 0,
+      "質問": 0,
+      "迷惑行為": 0,
+      "見え方の報告(A、B)": 2
+     },
+     "summary": [
+      "41(追跡): TikTokで正解したという申告が1件",
+      "38(回転): TikTokで答えの記号が1件(正解と一致)、YouTubeで答えが分かって楽しいという感想が1件",
+      "36(面積): YouTubeで全問正解の申告が1件",
+      "44(どっち回り): YouTubeで見え方の報告が2件。Aが1件、回る向きを言葉で書いたものが1件(AかBかは決められないので数えない)"
+     ],
+     "difficulty": "5問の動画の全問正解の申告は累計7件(追跡2、回転3、面積2)。1問の動画は、41と38で正解が1件ずつ。間違えたという申告は0件。簡単すぎる可能性はあるが、できた人ほど書きやすいので、まだ判断できない",
+     "not_read": "YouTubeのコメントへの返信の中身は、この連携では読めない"
+    },
+    "answer_check": "間違いの指摘は無し。38は、コメントの答えと動画の正解(C)が一致することを画面で確認した",
+    "promote_check": "条件を満たす動画は無し。48時間以上たった7本の最多は02の214回(ほかの中央値108.5回の約2.0倍)で、増えたフォロワーは0人。44は48時間前なので対象外",
+    "for_improvement": [
+     {
+      "what": "1問の短い動画で、答えのあとの約6秒を短くする案は、41と38が48時間を過ぎてから判断する。どっち回りには当てはめない。音声の表記は残す",
+      "why": "答えのあとの9秒から13秒で、41は18%から11%、38は16%から9%に減った。44は28%から23%で減り方がゆるい。41は133回、38は93回だけの数字"
+     },
+     {
+      "what": "冒頭のneg(「5問目、たぶん間違えます」)は、TikTokとYouTubeを分けて見る。今は広げも捨てもしない",
+      "why": "昨日は広げない提案を書いたが、今日取れたYouTubeの数字では、35の平均視聴時間が53.3秒で31の約35秒より長かった。TikTokでは5.6秒と9.7秒で逆。1組だけ"
+     }
+    ],
+    "for_ideas": "リクエストと投票はまだ0件。どっち回り(44)に初めて見え方のコメントが2件付いた。1件はA、Bではなく回る向きの言葉だったので、集計のときは言葉の答えもあると考えておく。投票つきの動画(05、37)はまだ出ていない"
    }
   ],
   "weekly": [],
